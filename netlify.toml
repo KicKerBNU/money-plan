@@ -35,6 +35,38 @@
   [headers.values]
     Content-Type = "application/json"
 
+# These files exist so Google sees a different canonical on each public URL.
+# They must be listed before the SPA fallback, which rewrites every other path.
+[[redirects]]
+  from = "/login"
+  to = "/login/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/login/"
+  to = "/login/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/faq"
+  to = "/faq/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/faq/"
+  to = "/faq/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy/"
+  to = "/privacy/index.html"
+  status = 200
+
 [[redirects]]
   from = "/*"
   to = "/index.html"

@@ -1,12 +1,14 @@
 /// <reference types="vitest/config" />
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
 import { playwright } from '@vitest/browser-playwright'
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { htmlWithCanonical, PUBLIC_CANONICALS } from './src/seo/public-canonical'
 
 const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(fileURLToPath(import.meta.url))
 const localPreviewHosts = [
@@ -28,6 +30,7 @@ const localPreviewHosts = [
 export default defineConfig({
   plugins: [
     vue(),
+    publicCanonicalPages(dirname),
     tailwindcss(),
     VitePWA({
       registerType: 'prompt',
@@ -116,3 +119,20 @@ export default defineConfig({
     ],
   },
 })
+
+/** Writes /login, /faq, and /privacy HTML so each URL's canonical is itself. */
+function publicCanonicalPages(root: string): Plugin {
+  return {
+    name: 'public-canonical-pages',
+    apply: 'build',
+    closeBundle() {
+      const dist = path.join(root, 'dist')
+      const html = readFileSync(path.join(dist, 'index.html'), 'utf8')
+      for (const page of PUBLIC_CANONICALS) {
+        const dir = path.join(dist, page.path.slice(1))
+        mkdirSync(dir, { recursive: true })
+        writeFileSync(path.join(dir, 'index.html'), htmlWithCanonical(html, page.url))
+      }
+    },
+  }
+}
