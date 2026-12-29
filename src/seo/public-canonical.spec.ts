@@ -7,8 +7,8 @@ import {
   PUBLIC_CANONICALS,
   canonicalUrlForPath,
   htmlWithCanonical,
-  setCanonicalLink,
 } from './public-canonical'
+import { setCanonicalLink } from './set-canonical-link'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..')
 const shell = `<html><head><link rel="canonical" href="https://moneyplann.com/" /></head></html>`

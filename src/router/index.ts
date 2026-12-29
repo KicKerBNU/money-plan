@@ -11,7 +11,7 @@ import { chatbotRoutes } from '@/modules/chatbot/chatbot.routes'
 import { overviewRoutes } from '@/modules/overview/overview.routes'
 import { statsRoutes } from '@/modules/stats/stats.routes'
 import { useAuthStore } from '@/modules/auth/store/auth.store'
-import { setCanonicalLink } from '@/seo/public-canonical'
+import { setCanonicalLink } from '@/seo/set-canonical-link'
 
 export const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),

@@ -27,7 +27,6 @@ const props = withDefaults(
 )
 
 const route = useRoute()
-const slotRef = ref<HTMLElement | null>(null)
 const filled = ref(false)
 const instanceKey = ref(0)
 
@@ -93,7 +92,6 @@ watch(viewportMatches, async (matches) => {
     </p>
     <ins
       :key="instanceKey"
-      ref="slotRef"
       class="adsbygoogle block w-full"
       style="display: block"
       :data-ad-client="clientId!"

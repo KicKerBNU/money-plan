@@ -22,14 +22,3 @@ export function htmlWithCanonical(html: string, canonicalUrl: string): string {
   }
   return next
 }
-
-export function setCanonicalLink(path: string) {
-  if (typeof document === 'undefined') return
-  let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-  if (!link) {
-    link = document.createElement('link')
-    link.rel = 'canonical'
-    document.head.appendChild(link)
-  }
-  link.href = canonicalUrlForPath(path)
-}
