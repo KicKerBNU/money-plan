@@ -1,7 +1,8 @@
 <script setup lang="ts">
+import GoogleAdSlot from '@/modules/ads/GoogleAdSlot.vue'
 import ThemeToggle from '@/modules/theme/theme-toggle.vue'
 
-const lastUpdated = 'July 7, 2026'
+const lastUpdated = 'December 15, 2026'
 const contactEmail = 'support@moneyplann.com'
 </script>
 
@@ -222,6 +223,13 @@ const contactEmail = 'support@moneyplann.com'
               <strong class="text-[var(--color-text)]">Apple / Google:</strong>
               only when you choose their sign-in options.
             </li>
+            <li>
+              <strong class="text-[var(--color-text)]">Google advertising (AdSense and AdMob):</strong>
+              displaying ads on moneyplann.com and in the iOS and Android apps so Money Plan can
+              stay free. Google may use cookies, advertising identifiers where allowed, and similar
+              technologies for ad delivery, frequency capping, and aggregated reporting. It does not
+              receive your expense, income, or chat content from our API.
+            </li>
           </ul>
           <p class="theme-muted mt-3 text-sm leading-relaxed">
             These providers process data on our behalf under their own privacy and security
@@ -230,7 +238,34 @@ const contactEmail = 'support@moneyplann.com'
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold">7. Data retention and deletion</h2>
+          <h2 class="text-xl font-semibold">7. Advertising</h2>
+          <p class="theme-muted mt-3 text-sm leading-relaxed">
+            Money Plan is free with ads. There is no subscription and no paid tier.
+            The website may show advertisements from
+            <strong class="text-[var(--color-text)]">Google AdSense</strong>.
+            The iOS and Android apps may show advertisements from
+            <strong class="text-[var(--color-text)]">Google AdMob</strong>.
+            Google may set or read cookies and use device signals to show and measure ads, subject to
+            <a
+              href="https://policies.google.com/privacy"
+              class="underline"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Google’s Privacy Policy</a
+            >. We do not pass your expense, income, account balances, or Expense assistant
+            messages to advertisers for targeting. You can manage ad personalization in
+            <a
+              href="https://adssettings.google.com/"
+              class="underline"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Google Ads Settings</a
+            >.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold">8. Data retention and deletion</h2>
           <p class="theme-muted mt-3 text-sm leading-relaxed">
             We keep your account and finance records while your account is active so the
             service can function. You can delete your account at any time from the app
@@ -246,7 +281,7 @@ const contactEmail = 'support@moneyplann.com'
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold">8. Security</h2>
+          <h2 class="text-xl font-semibold">9. Security</h2>
           <p class="theme-muted mt-3 text-sm leading-relaxed">
             We use industry-standard measures including HTTPS encryption in transit,
             Firebase Authentication, and access controls on our API and database.
@@ -256,7 +291,7 @@ const contactEmail = 'support@moneyplann.com'
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold">9. Children</h2>
+          <h2 class="text-xl font-semibold">10. Children</h2>
           <p class="theme-muted mt-3 text-sm leading-relaxed">
             Money Plan is not directed to children under 13, and we do not knowingly collect
             personal information from children under 13.
@@ -264,7 +299,7 @@ const contactEmail = 'support@moneyplann.com'
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold">10. Your rights</h2>
+          <h2 class="text-xl font-semibold">11. Your rights</h2>
           <p class="theme-muted mt-3 text-sm leading-relaxed">
             Depending on where you live, you may have rights to access, correct, export, or
             delete your personal data. To exercise these rights, email
@@ -273,7 +308,7 @@ const contactEmail = 'support@moneyplann.com'
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold">11. Changes to this policy</h2>
+          <h2 class="text-xl font-semibold">12. Changes to this policy</h2>
           <p class="theme-muted mt-3 text-sm leading-relaxed">
             We may update this Privacy Policy from time to time. We will revise the
             “Last updated” date at the top of this page when we do. Continued use of Money
@@ -282,7 +317,7 @@ const contactEmail = 'support@moneyplann.com'
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold">12. Contact</h2>
+          <h2 class="text-xl font-semibold">13. Contact</h2>
           <p class="theme-muted mt-3 text-sm leading-relaxed">
             Questions about privacy or this policy:
             <a :href="`mailto:${contactEmail}`" class="underline">{{ contactEmail }}</a>.
@@ -291,6 +326,10 @@ const contactEmail = 'support@moneyplann.com'
           </p>
         </section>
       </div>
+    </div>
+
+    <div class="mx-auto hidden max-w-3xl px-6 pb-8 lg:block">
+      <GoogleAdSlot placement="home" viewport="desktop" test-id="google-ad-privacy" />
     </div>
 
     <footer class="theme-border theme-subtle border-t py-8 text-center text-sm">

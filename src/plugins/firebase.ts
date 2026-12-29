@@ -33,7 +33,7 @@ export async function initializeFirebaseAnalytics() {
   }
 }
 
-/** Logs SPA navigations for GA4 (usage analytics only — no ads). */
+/** Logs SPA navigations for GA4. Product usage only; ads are served separately by AdSense. */
 export function logScreenView(path: string) {
   if (!analyticsInstance) return
   logEvent(analyticsInstance, 'page_view', { page_path: path })

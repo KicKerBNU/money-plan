@@ -8,6 +8,7 @@ import { registerFontAwesome } from './plugins/fontawesome'
 import { initializeFirebaseAnalytics } from './plugins/firebase'
 import { useAuthStore } from './modules/auth/store/auth.store'
 import { useThemeStore } from './modules/theme/store/theme.store'
+import { loadAdsenseScript } from './lib/googleAdsense'
 
 const app = createApp(App)
 const pinia = createPinia()
@@ -26,6 +27,7 @@ watch(
 
 registerFontAwesome(app)
 void initializeFirebaseAnalytics()
+void loadAdsenseScript()
 useThemeStore().init()
 useAuthStore().init()
 

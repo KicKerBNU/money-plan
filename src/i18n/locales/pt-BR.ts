@@ -1,12 +1,13 @@
 export default {
   home: {
     badge: 'Com IA',
-    badgeFree: '100% Grátis',
+    badgeFree: 'Grátis com anúncios',
     headline: 'Fale com seu dinheiro. ',
     headlineHighlight: 'Ele finalmente tem as respostas',
     description:
       'Centralize receitas, despesas e contas em um painel seguro—e converse com o assistente de despesas. Ele responde em linguagem simples usando os seus próprios lançamentos: totais, tendências e comparativos, para você enxergar para onde vai o seu dinheiro.',
-    trustNote: 'Privado por padrão. Seus registros ficam vinculados à sua conta segura.',
+    trustNote:
+      'Privado por padrão. Seus registros ficam vinculados à sua conta segura. O Money Plan é gratuito com anúncios — sem assinatura.',
     cta: {
       login: 'Entrar e começar',
       howItWorks: 'Como funciona',
@@ -14,7 +15,7 @@ export default {
     },
     about: {
       title: 'Sobre o Money Plann. Fale com seu dinheiro.',
-      body: 'Money Plann é um app gratuito de orçamento e controle de despesas com IA que deixa você falar com o seu dinheiro. Registre despesas, receitas e contas e pergunte sobre os seus totais em linguagem simples. Use na web ou baixe para iPhone e iPad. A mesma conta sincroniza os dois. Sem assinatura.',
+      body: 'Money Plann é um app gratuito de orçamento e controle de despesas com IA e anúncios que deixa você falar com o seu dinheiro. Registre despesas, receitas e contas e pergunte sobre os seus totais em linguagem simples. Use na web, no iPhone, no iPad ou no Android. A mesma conta sincroniza tudo. Sem assinatura.',
       webApp: 'Usar o Money Plann na web',
       appStore: 'Baixar o Money Plann na App Store',
     },
@@ -27,7 +28,7 @@ export default {
         native: 'App nativo de iOS para iPhone e iPad',
         sync: 'Mesma conta na web e no iOS — seus dados ficam sincronizados',
         apple: 'Entre com a Apple, Google ou email',
-        free: 'Baixe de graça. Sem assinatura.',
+        free: 'Baixe de graça, com anúncios. Sem assinatura.',
       },
       cta: 'Baixar na App Store',
       note: 'Requer iOS 17 ou posterior',
@@ -95,6 +96,10 @@ export default {
       },
     },
     footer: 'Money Plann — Fale com seu dinheiro.',
+  },
+  ads: {
+    label: 'Publicidade',
+    appNote: 'O Money Plan continua gratuito com anúncios ocasionais. Sem assinatura.',
   },
   common: {
     loading: 'Carregando...',

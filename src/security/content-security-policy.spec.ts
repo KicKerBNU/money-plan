@@ -21,6 +21,8 @@ describe('Netlify Content-Security-Policy', () => {
     expect(toml).toContain('https://appleid.apple.com')
     expect(toml).toContain('https://money-plan-23efb.firebaseapp.com')
     expect(toml).toContain("style-src-attr 'unsafe-inline'")
+    expect(toml).toContain('https://pagead2.googlesyndication.com')
+    expect(toml).toContain('https://googleads.g.doubleclick.net')
     expect(toml).not.toContain("script-src 'self' 'unsafe-inline'")
   })
 

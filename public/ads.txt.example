@@ -1,0 +1,4 @@
+# Rename to ads.txt and replace pub-XXXXXXXXXXXXXXXX with your AdSense publisher ID (without ca-).
+# Must be served at https://your-domain.com/ads.txt for AdSense verification.
+#
+google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

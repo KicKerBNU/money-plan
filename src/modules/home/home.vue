@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import ThemeToggle from '@/modules/theme/theme-toggle.vue'
+import GoogleAdSlot from '@/modules/ads/GoogleAdSlot.vue'
 
 const { t } = useI18n()
 
@@ -349,6 +350,12 @@ const APP_STORE_URL = 'https://apps.apple.com/us/app/money-plann/id6777957861'
             {{ t(`home.how.steps.${step.key}.description`) }}
           </p>
         </div>
+      </div>
+    </section>
+
+    <section class="mx-auto hidden max-w-6xl px-6 pb-8 lg:block">
+      <div class="theme-card mx-auto max-w-3xl rounded-2xl p-4">
+        <GoogleAdSlot placement="home" viewport="desktop" test-id="google-ad-home" />
       </div>
     </section>
 

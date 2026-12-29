@@ -1,12 +1,13 @@
 export default {
   home: {
     badge: 'AI-Powered',
-    badgeFree: '100% Free',
+    badgeFree: 'Free with ads',
     headline: 'Talk to your money. ',
     headlineHighlight: 'It finally has the answers',
     description:
       'Track expenses, income, and accounts in one place, then chat with your built-in expense assistant. It answers in plain language from your actual data: totals, trends, and comparisons, so you see where your money really goes.',
-    trustNote: 'Private by default. Your records stay linked to your secure account.',
+    trustNote:
+      'Private by default. Your records stay linked to your secure account. Money Plan is free with ads — no subscription or paywall.',
     cta: {
       login: 'Login and start tracking',
       howItWorks: 'How it works',
@@ -14,7 +15,7 @@ export default {
     },
     about: {
       title: 'About Money Plann. Talk to your money.',
-      body: 'Money Plann is a free AI budget and expense tracker that lets you talk to your money. Log expenses, income, and accounts, then ask about your own totals in plain language. Use it on the web or download it for iPhone and iPad. The same account syncs both. No subscription.',
+      body: 'Money Plann is a free AI budget and expense tracker with ads that lets you talk to your money. Log expenses, income, and accounts, then ask about your own totals in plain language. Use it on the web, iPhone, iPad, or Android. The same account syncs across them. No subscription.',
       webApp: 'Use Money Plann on the web',
       appStore: 'Download Money Plann on the App Store',
     },
@@ -27,7 +28,7 @@ export default {
         native: 'Native iOS app built for iPhone and iPad',
         sync: 'Same account on web and iOS — your data stays in sync',
         apple: 'Sign in with Apple, Google, or email',
-        free: 'Free to download. No subscription.',
+        free: 'Free to download, with ads. No subscription.',
       },
       cta: 'Get it on the App Store',
       note: 'Requires iOS 17 or later',
@@ -95,6 +96,10 @@ export default {
       },
     },
     footer: 'Money Plann — Talk to your money.',
+  },
+  ads: {
+    label: 'Advertisement',
+    appNote: 'Money Plan stays free with occasional ads. No subscription.',
   },
   common: {
     loading: 'Loading...',

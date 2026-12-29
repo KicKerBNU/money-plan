@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useAuthStore } from './store/auth.store'
 import ThemeToggle from '@/modules/theme/theme-toggle.vue'
+import GoogleAdSlot from '@/modules/ads/GoogleAdSlot.vue'
 import { getFirebaseAuthLoginErrorMessage, type AuthLoginProvider } from '@/lib/firebase-auth-error'
 
 const { t } = useI18n()
@@ -211,6 +212,10 @@ function toggleMode() {
           {{ mode === 'login' ? t('auth.login.createLink') : t('auth.login.loginLink') }}
         </button>
       </p>
+    </div>
+
+    <div class="mx-auto mt-8 hidden max-w-lg px-2 lg:block">
+      <GoogleAdSlot placement="login" viewport="desktop" test-id="google-ad-login" />
     </div>
   </div>
 </template>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import GoogleAdSlot from '@/modules/ads/GoogleAdSlot.vue'
 import ThemeToggle from '@/modules/theme/theme-toggle.vue'
 
 const supportEmail = 'support@moneyplann.com'
@@ -27,11 +28,15 @@ const faqs = [
   },
   {
     q: 'What is Money Plan?',
-    a: 'Money Plan is a free personal finance web app that helps you track expenses, income, and budgets in one place. It includes a built-in AI expense chat assistant that answers questions about your finances in plain language — for example, "How much did I spend on food last month?" or "What is my biggest expense this year?" There is no subscription and no paywalls.',
+    a: 'Money Plan is a free personal finance app with ads. It helps you track expenses, income, and budgets in one place, on the web and in the iOS and Android apps. It includes a built-in AI expense chat assistant that answers questions about your finances in plain language — for example, "How much did I spend on food last month?" or "What is my biggest expense this year?" There is no subscription and no paywall.',
   },
   {
     q: 'Is Money Plan really free?',
-    a: 'Yes, 100% free. Money Plan has no subscription, no premium tier, and no hidden fees. All features — including the AI expense chat, expense and income tracking, monthly statistics, and multi-account support — are available at no cost.',
+    a: 'Yes. Money Plan is free with ads. There is no subscription, no premium tier, and no hidden fee. All features — including the AI expense chat, expense and income tracking, monthly statistics, and multi-account support — stay available at no cost. Google ads appear on the website and in the iOS and Android apps so the product can stay free.',
+  },
+  {
+    q: 'Why does Money Plan show ads?',
+    a: 'Ads keep Money Plan free for everyone without a monthly fee. Advertisements appear on the website and in the iOS and Android apps. We do not send your logged expense amounts, categories, or chat messages to advertisers. See our Privacy Policy for how Google AdSense (web) and Google AdMob (iOS and Android) work.',
   },
   {
     q: 'How does the AI expense chat work?',
@@ -43,7 +48,7 @@ const faqs = [
   },
   {
     q: 'How is Money Plan different from YNAB, Mint, or Copilot?',
-    a: 'Money Plan is completely free with no subscription — YNAB costs $14.99/month and Copilot costs $13/month. The core differentiator is the built-in AI chat: instead of reading charts and tables, you simply ask your data a question and get a plain-language answer. On iPhone and iPad you can download the native Money Plan app from the App Store, or use the website on any device.',
+    a: 'Money Plan is free with ads and has no subscription — YNAB costs $14.99/month and Copilot costs $13/month. The core differentiator is the built-in AI chat: instead of reading charts and tables, you simply ask your data a question and get a plain-language answer. On iPhone and iPad you can download the native Money Plan app from the App Store, use the Android app, or use the website on any device.',
   },
   {
     q: 'Does Money Plan work on iPhone and Android?',
@@ -55,7 +60,7 @@ const faqs = [
   },
   {
     q: 'Is my financial data private and secure?',
-    a: 'Your records are linked to your private account and protected by Firebase Authentication (the same infrastructure used by Google). Money Plan does not sell your data or share it with advertisers. Your expense and income records are only visible to you.',
+    a: 'Your records are linked to your private account and protected by Firebase Authentication. Your expense and income records are only visible to you and are not sold as a financial data product. The website and the mobile apps may show third-party ads (Google AdSense on the web, Google AdMob on iOS and Android) that use cookies or similar technologies for ad delivery and measurement — see our Privacy Policy. We do not put your transaction list into ads.',
   },
   {
     q: 'What expense categories does Money Plan support?',
@@ -67,7 +72,7 @@ const faqs = [
   },
   {
     q: 'Where can I download the iOS app?',
-    a: 'Money Plan is free on the App Store for iPhone and iPad (iOS 17 or later). Open https://apps.apple.com/us/app/money-plann/id6777957861 or search for “Money Plann”. Sign in with the same account you use on the website so your expenses and income stay in sync.',
+    a: 'Money Plan is free with ads on the App Store for iPhone and iPad (iOS 17 or later). Open https://apps.apple.com/us/app/money-plann/id6777957861 or search for “Money Plann”. Sign in with the same account you use on the website so your expenses and income stay in sync.',
   },
 ] as const
 </script>
@@ -192,6 +197,10 @@ const faqs = [
           Open Money Plan
         </RouterLink>
       </div>
+    </div>
+
+    <div class="mx-auto hidden max-w-3xl px-6 pb-8 lg:block">
+      <GoogleAdSlot placement="home" viewport="desktop" test-id="google-ad-faq" />
     </div>
 
     <footer class="theme-border theme-subtle border-t py-8 text-center text-sm">

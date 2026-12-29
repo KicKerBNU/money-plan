@@ -9,6 +9,7 @@ import { formatMonthYear } from '@/lib/dateDisplay'
 import { useMoney } from '@/lib/money'
 import { useCashFlowStore } from '@/modules/app/store/cash-flow.store'
 import { useDialogA11y } from '@/utils/useDialogA11y'
+import GoogleAdSlot from '@/modules/ads/GoogleAdSlot.vue'
 
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -154,6 +155,14 @@ function closeMore() {
       </RouterLink>
     </nav>
 
+    <p class="theme-subtle mt-4 hidden px-1 text-[0.65rem] leading-snug lg:block">
+      {{ t('ads.appNote') }}
+    </p>
+
+    <div class="mt-3 hidden overflow-hidden rounded-xl lg:block">
+      <GoogleAdSlot placement="app" viewport="desktop" test-id="google-ad-app-sidebar" format="vertical" />
+    </div>
+
     <div class="app-net-card rounded-xl p-3.5">
       <p class="theme-muted text-[0.7rem] font-semibold">{{ t('appNav.cashFlow') }}</p>
       <strong
@@ -176,6 +185,10 @@ function closeMore() {
 
   <div class="fixed right-4 top-4 z-30">
     <AppSettingsMenu />
+  </div>
+
+  <div class="fixed inset-x-4 bottom-[5.75rem] z-20 mx-auto max-w-lg lg:hidden">
+    <GoogleAdSlot placement="app" viewport="phone" test-id="google-ad-app-mobile" format="horizontal" />
   </div>
 
   <nav
