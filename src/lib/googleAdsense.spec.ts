@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 import {
   ADSENSE_CLIENT_ID,
+  ADSENSE_SLOT_ID,
   adViewportQuery,
   getAdsenseClientId,
   getAdsenseSlotId,
@@ -27,6 +28,19 @@ describe('googleAdsense', () => {
     expect(getAdsenseClientId()).toBeNull()
   })
 
+  it('uses the site banner slot when the env override is empty', () => {
+    expect(getAdsenseSlotId('home')).toBe(ADSENSE_SLOT_ID)
+    expect(getAdsenseSlotId('login')).toBe(ADSENSE_SLOT_ID)
+    expect(getAdsenseSlotId('app')).toBe(ADSENSE_SLOT_ID)
+    expect(isAdsenseEnabled('home')).toBe(true)
+  })
+
+  it('keeps the phone banner off the login screen', () => {
+    const app = readFileSync(join(root, 'src/App.vue'), 'utf8')
+    expect(app).toContain("route.path.startsWith('/login')")
+    expect(app).toContain('return null')
+  })
+
   it('publishes the verification script and ads.txt for this publisher', () => {
     const html = readFileSync(join(root, 'index.html'), 'utf8')
     const adsTxt = readFileSync(join(root, 'public/ads.txt'), 'utf8')
@@ -34,11 +48,12 @@ describe('googleAdsense', () => {
     expect(adsTxt.trim()).toBe('google.com, pub-1958623896117910, DIRECT, f08c47fec0942fa0')
   })
 
-  it('enables ads only when client and slot are set', () => {
+  it('lets a placement env override the site banner slot', () => {
     vi.stubEnv('VITE_GOOGLE_ADSENSE_CLIENT_ID', 'ca-pub-1234567890123456')
     vi.stubEnv('VITE_GOOGLE_ADSENSE_SLOT_APP', '9876543210')
+    expect(getAdsenseSlotId('app')).toBe('9876543210')
+    expect(getAdsenseSlotId('home')).toBe(ADSENSE_SLOT_ID)
     expect(isAdsenseEnabled('app')).toBe(true)
-    expect(isAdsenseEnabled('home')).toBe(false)
   })
 
   it('splits phone and desktop ad slots at the lg breakpoint', () => {

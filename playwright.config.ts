@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const PORT = Number(process.env.E2E_PORT ?? 1074)
+/** Dedicated port so e2e does not reuse `yarn dev` on 1074, which talks to production Auth. */
+const PORT = Number(process.env.E2E_PORT ?? 1075)
 const baseURL = process.env.E2E_BASE_URL ?? `http://127.0.0.1:${PORT}`
 const authOrigin = process.env.E2E_AUTH_EMULATOR_ORIGIN ?? 'http://127.0.0.1:9099'
 

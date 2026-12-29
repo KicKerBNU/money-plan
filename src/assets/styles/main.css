@@ -120,7 +120,6 @@ body {
 
   .app-content {
     padding: 1rem;
-    /* Extra space above mobile bottom nav when an AdSense strip is shown */
     padding-bottom: 9rem;
   }
 

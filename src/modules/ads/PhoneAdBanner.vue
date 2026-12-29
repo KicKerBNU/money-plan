@@ -2,16 +2,21 @@
 import GoogleAdSlot from '@/modules/ads/GoogleAdSlot.vue'
 import type { AdsensePlacement } from '@/lib/googleAdsense'
 
-defineProps<{
-  placement: AdsensePlacement
-}>()
+withDefaults(
+  defineProps<{
+    placement: AdsensePlacement
+    /** Signed-in screens keep the banner above the mobile dock. */
+    aboveDock?: boolean
+  }>(),
+  { aboveDock: false }
+)
 </script>
 
 <template>
-  <!-- Sticky banner for Android and iOS browsers. Desktop uses the in-page slot. -->
+  <!-- In-flow banner for Android and iOS browsers. Desktop uses the in-page slot. -->
   <div
-    class="theme-card fixed inset-x-0 bottom-0 z-30 border-t px-3 pt-2 lg:hidden"
-    style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom))"
+    class="phone-ad-banner theme-card mx-auto mt-6 w-full max-w-lg px-3 py-2 lg:hidden"
+    :class="aboveDock ? 'mb-28' : 'mb-4'"
   >
     <GoogleAdSlot :placement="placement" format="horizontal" viewport="phone" test-id="google-ad-phone" />
   </div>

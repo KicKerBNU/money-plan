@@ -28,7 +28,10 @@ const props = withDefaults(
 
 const route = useRoute()
 const filled = ref(false)
+const requesting = ref(false)
 const instanceKey = ref(0)
+const slotRoot = ref<HTMLElement | null>(null)
+let requestGeneration = 0
 
 const clientId = getAdsenseClientId()
 const slotId = getAdsenseSlotId(props.placement)
@@ -40,11 +43,35 @@ function syncViewport() {
   viewportMatches.value = props.viewport === 'any' || Boolean(viewportMedia?.matches)
 }
 
+function slotAlreadyFilled(): boolean {
+  const ins = slotRoot.value?.querySelector('ins.adsbygoogle')
+  return Boolean(ins?.getAttribute('data-adsbygoogle-status'))
+}
+
 async function requestAd() {
-  if (!enabled || !viewportMatches.value || !clientId || !slotId || filled.value) return
-  await loadAdsenseScript()
-  pushAdsenseSlot()
-  filled.value = true
+  if (!enabled || !viewportMatches.value || !clientId || !slotId || filled.value || requesting.value) {
+    return
+  }
+  requesting.value = true
+  const generation = requestGeneration
+  try {
+    await nextTick()
+    if (generation !== requestGeneration) return
+    if (slotAlreadyFilled()) {
+      filled.value = true
+      return
+    }
+    await loadAdsenseScript()
+    if (generation !== requestGeneration) return
+    if (slotAlreadyFilled()) {
+      filled.value = true
+      return
+    }
+    pushAdsenseSlot()
+    filled.value = true
+  } finally {
+    if (generation === requestGeneration) requesting.value = false
+  }
 }
 
 onMounted(async () => {
@@ -64,7 +91,9 @@ onUnmounted(() => {
 watch(
   () => route.fullPath,
   async () => {
+    requestGeneration += 1
     filled.value = false
+    requesting.value = false
     instanceKey.value += 1
     await nextTick()
     void requestAd()
@@ -84,6 +113,7 @@ watch(viewportMatches, async (matches) => {
 <template>
   <div
     v-if="enabled && viewportMatches"
+    ref="slotRoot"
     :data-testid="testId"
     class="google-ad-slot flex min-h-[50px] w-full flex-col items-center justify-center overflow-hidden"
   >

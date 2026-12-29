@@ -187,10 +187,6 @@ function closeMore() {
     <AppSettingsMenu />
   </div>
 
-  <div class="fixed inset-x-4 bottom-[5.75rem] z-20 mx-auto max-w-lg lg:hidden">
-    <GoogleAdSlot placement="app" viewport="phone" test-id="google-ad-app-mobile" format="horizontal" />
-  </div>
-
   <nav
     data-testid="finance-mobile-nav"
     class="mobile-bottom-nav theme-card fixed inset-x-4 bottom-4 z-30 grid grid-cols-5 items-center rounded-[1.6rem] px-3 py-2 shadow-2xl lg:hidden"

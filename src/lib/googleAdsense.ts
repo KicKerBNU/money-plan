@@ -15,6 +15,9 @@ function trimEnv(value: unknown): string {
 /** Public AdSense publisher id. Also present in index.html and ads.txt. */
 export const ADSENSE_CLIENT_ID = 'ca-pub-1958623896117910'
 
+/** Public display ad unit id for the reserved banners. */
+export const ADSENSE_SLOT_ID = '5332451092'
+
 /** ca-pub-XXXXXXXXXXXXXXXX — from AdSense → Account → Settings */
 export function getAdsenseClientId(): string | null {
   const id = trimEnv(import.meta.env.VITE_GOOGLE_ADSENSE_CLIENT_ID)
@@ -34,7 +37,7 @@ export function getAdsenseSlotId(placement: AdsensePlacement): string | null {
   if (byPlacement) return byPlacement
 
   const fallback = trimEnv(import.meta.env.VITE_GOOGLE_ADSENSE_SLOT)
-  return fallback || null
+  return fallback || ADSENSE_SLOT_ID
 }
 
 export function isAdsenseEnabled(placement: AdsensePlacement): boolean {
@@ -75,6 +78,8 @@ export function loadAdsenseScript(): Promise<void> {
 }
 
 export function pushAdsenseSlot(): void {
+  const pending = document.querySelector('ins.adsbygoogle:not([data-adsbygoogle-status])')
+  if (!pending) return
   try {
     window.adsbygoogle = window.adsbygoogle || []
     window.adsbygoogle.push({})
