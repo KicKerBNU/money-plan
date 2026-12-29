@@ -44,8 +44,10 @@ describe('googleAdsense', () => {
   it('publishes the verification script and ads.txt for this publisher', () => {
     const html = readFileSync(join(root, 'index.html'), 'utf8')
     const adsTxt = readFileSync(join(root, 'public/ads.txt'), 'utf8')
+    const appAdsTxt = readFileSync(join(root, 'public/app-ads.txt'), 'utf8')
     expect(html).toContain(`adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`)
     expect(adsTxt.trim()).toBe('google.com, pub-1958623896117910, DIRECT, f08c47fec0942fa0')
+    expect(appAdsTxt.trim()).toBe('google.com, pub-1958623896117910, DIRECT, f08c47fec0942fa0')
   })
 
   it('lets a placement env override the site banner slot', () => {
