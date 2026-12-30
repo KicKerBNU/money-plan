@@ -1,6 +1,12 @@
-import { library } from '@fortawesome/fontawesome-svg-core'
+import { config, library } from '@fortawesome/fontawesome-svg-core'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+// Bundle the SVG CSS with the app. Font Awesome's default runtime injects a
+// <style> tag, which the production CSP (`style-src 'self'`) blocks.
+import '@fortawesome/fontawesome-svg-core/styles.css'
+
+config.autoAddCss = false
 import {
+  faArrowLeft,
   faArrowRightFromBracket,
   faArrowsRotate,
   faArrowTrendUp,
@@ -59,6 +65,7 @@ import {
 import type { App } from 'vue'
 
 library.add(
+  faArrowLeft,
   faArrowRightFromBracket,
   faArrowsRotate,
   faArrowTrendUp,
